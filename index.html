@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A Little Letter for Caca 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<audio id="music" src="my-everything.mp3" loop preload="auto"></audio>
+<button id="musicBtn" aria-label="Putar atau jeda musik">▶ <span>Play music</span></button>
+
+<main>
+<section id="open" class="page active">
+  <h1>A Little Letter for Caca 💌</h1>
+  <p class="from">From Danias</p>
+  <button id="envelope" aria-label="Buka amplop">
+    <span class="paper">for you ♡</span>
+    <span class="pocket"></span>
+    <span class="flap"></span>
+    <span class="seal">♥</span>
+  </button>
+  <p class="hint">Sentuh amplopnya, ya</p>
+</section>
+
+<section id="hello" class="page">
+  <h2 id="hi" aria-live="polite"></h2>
+  <div class="later">
+    <p>Makasih ya udah mau buka surat kecil ini.<br>Pelan-pelan aja bacanya. Semua yang ada di sini aku siapin khusus buat kamu.</p>
+    <button class="btn" data-go="gallery">Continue, my love ♡</button>
+  </div>
+</section>
+
+<section id="gallery" class="page">
+  <h2>Our Memories</h2>
+  <p>Sentuh fotonya untuk memperbesar ♡</p>
+  <div id="grid"></div>
+  <button class="btn" id="toPin">Ada satu surat lagi ♡</button>
+</section>
+
+<section id="pin" class="page">
+  <h2>Just for you</h2>
+  <p>The day our story officially began ♡</p>
+  <div id="dots" aria-label="PIN 6 digit"></div>
+  <p id="msg" role="status"></p>
+  <div id="pad"></div>
+  <button class="link" data-go="gallery">Lihat foto lagi</button>
+</section>
+
+<section id="letter" class="page">
+  <article class="sheet">
+    <span class="corner a">🌸</span><span class="corner b">🌷</span>
+    <div id="text"></div>
+  </article>
+  <button class="link" id="skip">Tampilkan semua</button>
+  <button class="btn hidden" id="toEnd" data-go="end">Satu hal terakhir ♡</button>
+</section>
+
+<section id="end" class="page">
+  <div class="bouquet">💐</div>
+  <h2>Thank you for reading my little letter, Caca.</h2>
+  <p class="from">From Danias, with love ♡</p>
+  <div class="row">
+    <button class="btn" data-go="letter">Read Again</button>
+    <button class="btn soft" data-go="gallery">Our Memories</button>
+  </div>
+</section>
+</main>
+
+<dialog id="zoom"><figure><div></div><figcaption></figcaption></figure><button class="btn">Tutup</button></dialog>
+<script src="script.js"></script>
+</body>
+</html>

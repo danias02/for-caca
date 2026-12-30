@@ -1,0 +1,73 @@
+:root{--blush:#f8d5dc;--cream:#fff8ee;--rose:#c4516f;--wine:#5c2438;--sage:#8da083}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font:500 1.15rem/1.6 "Cormorant Garamond",Georgia,serif;color:var(--wine);text-align:center;overflow-x:hidden;
+ background:radial-gradient(circle at 15% 10%,#fff 0,transparent 45%),radial-gradient(circle at 90% 85%,#f3b9c8 0,transparent 50%),var(--blush);background-attachment:fixed}
+h1,h2,.from{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.25}
+h1{font-size:clamp(2.3rem,9vw,4rem);max-width:14ch}
+h2{font-size:clamp(2.2rem,8vw,3.4rem);max-width:18ch}
+.from{font-size:1.9rem;color:var(--rose)}
+.page{display:none;min-height:100vh;min-height:100svh;padding:calc(4.5rem + env(safe-area-inset-top)) 1.2rem calc(3rem + env(safe-area-inset-bottom));flex-direction:column;align-items:center;justify-content:center;gap:1.1rem}
+.page.active{display:flex;animation:enter .9s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.btn{background:var(--rose);color:#fff;padding:.75rem 1.8rem;border-radius:99px;font-weight:700;box-shadow:0 8px 20px #c4516f55;transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.soft{background:var(--cream);color:var(--wine)}
+.link{text-decoration:underline;font-style:italic}
+.hidden{display:none}
+.row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+#musicBtn{position:fixed;z-index:20;top:calc(.8rem + env(safe-area-inset-top));right:.8rem;background:#fff8eee6;border:1px solid var(--rose);border-radius:99px;padding:.35rem 1rem;font-size:1rem}
+
+#envelope{position:relative;width:min(320px,82vw);aspect-ratio:3/2;margin-top:3.5rem;background:#dc8ca0;border-radius:8px;filter:drop-shadow(0 18px 20px #5c243840);perspective:800px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#envelope span{position:absolute}
+.pocket{inset:0;z-index:2;background:#f2aebd;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{inset:0 0 40%;z-index:3;background:#eb9db0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s}
+.seal{left:calc(50% - 28px);top:45%;width:56px;height:56px;z-index:4;border-radius:50%;background:var(--wine);color:var(--blush);font-size:1.6rem;line-height:56px;transition:.4s}
+.paper{inset:8% 7%;z-index:1;background:var(--cream);font:2rem "Great Vibes",cursive;padding-top:.5rem;transition:transform 1s .6s}
+#envelope.opened{animation:none}
+.opened .flap{transform:rotateX(180deg);z-index:0}
+.opened .seal{opacity:0;transform:scale(2)}
+.opened .paper{transform:translateY(-55%)}
+
+#hi{min-height:2.6em}
+#hi::after{content:"|";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.later{display:grid;gap:1.4rem;justify-items:center;max-width:32rem;opacity:0;visibility:hidden;transition:1s}
+.later.show{opacity:1;visibility:visible}
+
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem .9rem;width:100%;max-width:960px;margin:1rem 0}
+@media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
+.polaroid{position:relative;background:#fffdf9;padding:8px 8px 10px;box-shadow:0 10px 24px #5c243830;transform:rotate(var(--r));transition:transform .35s}
+.polaroid:hover{transform:rotate(0) scale(1.06);z-index:2}
+.polaroid::before{content:"";position:absolute;top:-9px;left:35%;width:30%;height:18px;background:#f3b9c8b0}
+.photo{display:grid;place-items:center;aspect-ratio:4/5;background:linear-gradient(150deg,#fbe3e7,#efb1c1);overflow:hidden;font-size:3rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.polaroid small{display:block;font:1.3rem/1.2 "Great Vibes",cursive;padding-top:.5rem}
+dialog{margin:auto;border:0;background:none;width:min(420px,92vw);text-align:center}
+dialog::backdrop{background:#3b1423d0}
+dialog figure{background:#fffdf9;padding:12px;margin-bottom:1rem;color:var(--wine);font:1.8rem "Great Vibes",cursive}
+
+#dots{display:flex;gap:.8rem}
+#dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--rose)}
+#dots i.on{background:var(--rose)}
+#dots.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+#msg{min-height:3.2em;max-width:22rem;font-style:italic}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:.8rem}
+#pad button{height:72px;border-radius:50%;background:var(--cream);font-size:1.7rem;font-weight:700;box-shadow:0 5px 12px #5c243825}
+#pad button:active{background:#f3b9c8;transform:scale(.93)}
+#pad button:last-child{font-size:1.3rem}
+
+.sheet{position:relative;width:100%;max-width:620px;padding:3rem clamp(1.3rem,6vw,3.5rem);background:repeating-linear-gradient(transparent 0 2.1rem,#c4516f22 2.1rem calc(2.1rem + 1px)),var(--cream);box-shadow:0 20px 50px #5c243835;text-align:left;font-size:1.25rem;line-height:calc(2.1rem + 1px)}
+#text{white-space:pre-wrap;min-height:50vh}
+.corner{position:absolute;font-size:3rem;opacity:.75}
+.a{top:-18px;left:-8px;transform:rotate(-20deg)}
+.b{bottom:-14px;right:-6px;transform:rotate(18deg)}
+.bouquet{font-size:5rem;animation:float 4s ease-in-out infinite}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+#fx b{position:absolute;font-weight:400;line-height:1}
+#fx .sakura{width:.8em;height:1em;background:#ef9fb4;border-radius:100% 0 100% 0}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#fx{display:none}}
