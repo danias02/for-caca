@@ -1,13 +1,11 @@
 /* ===== GANTI FOTO & CAPTION DI SINI ===== */
 const PHOTOS = [
-  ["photos/foto1.jpg", "Senyum favoritku"],
-  ["photos/foto2.jpg", "Kita, apa adanya"],
-  ["photos/foto3.jpg", "Hari yang pengen aku ulang"],
-  ["photos/foto4.jpg", "Sama kamu, semua terasa hangat"],
-  ["photos/foto5.jpg", "Tawa yang aku kangenin"],
-  ["photos/foto6.jpg", "Tempat pulangku"],
-  ["photos/foto7.jpg", "Momen kecil, arti besar"],
-  ["photos/foto8.jpg", "Semoga masih banyak cerita"]
+  ["photos/foto1.jpeg", "Senyum favoritku"],
+  ["photos/foto2.jpeg", "Kita, apa adanya"],
+  ["photos/foto3.jpeg", "Hari yang pengen aku ulang"],
+  ["photos/foto4.jpeg", "Sama kamu, semua terasa hangat"],
+  ["photos/foto5.jpeg", "Tawa yang aku kangenin"],
+  ["photos/foto6.jpeg", "Semoga masih banyak cerita"]
 ];
 const PASSWORD = "111126";
 
